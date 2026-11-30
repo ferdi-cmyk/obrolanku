@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00a884">
+<title>ObrolanKu</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Layar masuk / daftar -->
+<div id="auth" class="auth hidden">
+  <div class="auth-card">
+    <div class="logo">💬</div>
+    <h1>ObrolanKu</h1>
+    <p class="muted">Chat realtime tanpa nomor HP — cukup username &amp; password.</p>
+    <div class="tabs" id="authTabs">
+      <button type="button" data-mode="login" class="active">Masuk</button>
+      <button type="button" data-mode="register">Daftar</button>
+    </div>
+    <form id="authForm" autocomplete="on">
+      <input id="fName" class="inp reg-only" placeholder="Nama tampilan" maxlength="40">
+      <input id="fUser" class="inp" placeholder="Username" required autocomplete="username" autocapitalize="none">
+      <input id="fPass" class="inp" type="password" placeholder="Password (min. 6 karakter)" required autocomplete="current-password">
+      <div id="authErr" class="err"></div>
+      <button class="btn primary full" id="authSubmit">Masuk</button>
+    </form>
+  </div>
+</div>
+
+<!-- Aplikasi utama -->
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <header class="side-head">
+      <button id="meBtn" class="me-btn" title="Profil saya"></button>
+      <div class="actions">
+        <button class="icon-btn" id="newChatBtn" title="Chat baru"></button>
+        <button class="icon-btn" id="newGroupBtn" title="Grup baru"></button>
+        <button class="icon-btn" id="themeBtn" title="Ganti tema"></button>
+        <button class="icon-btn" id="logoutBtn" title="Keluar"></button>
+      </div>
+    </header>
+    <div class="search"><input id="chatSearch" class="inp" placeholder="Cari chat"></div>
+    <div id="chatList" class="chat-list"></div>
+  </aside>
+
+  <main class="main">
+    <div id="empty" class="empty">
+      <div class="empty-ic">💬</div>
+      <h2>ObrolanKu Web</h2>
+      <p>Pilih chat di kiri atau mulai percakapan baru.<br>Pesan, foto, pesan suara, dan panggilan — tanpa nomor HP.</p>
+    </div>
+
+    <section id="chat" class="chat hidden">
+      <header class="chat-head">
+        <button class="icon-btn back" id="backBtn" title="Kembali"></button>
+        <div class="ch-info" id="chInfo">
+          <div id="chatAvatar"></div>
+          <div class="ch-text"><div id="chatName" class="ch-name"></div><div id="chatSub" class="ch-sub"></div></div>
+        </div>
+        <div class="actions">
+          <span id="callBtns">
+            <button class="icon-btn" id="voiceCallBtn" title="Panggilan suara"></button>
+            <button class="icon-btn" id="videoCallBtn" title="Panggilan video"></button>
+          </span>
+          <button class="icon-btn" id="infoBtn" title="Info"></button>
+        </div>
+      </header>
+
+      <div id="messages" class="messages"></div>
+      <div id="dropHint" class="drop-hint hidden">Lepaskan file untuk mengirim</div>
+      <div id="replyBar" class="reply-bar hidden"></div>
+      <div id="emojiPanel" class="emoji-panel hidden"></div>
+
+      <footer class="composer">
+        <div id="normalBar" class="bar">
+          <button class="icon-btn" id="emojiBtn" title="Emoji"></button>
+          <button class="icon-btn" id="attachBtn" title="Lampirkan file"></button>
+          <input type="file" id="fileInput" hidden multiple>
+          <textarea id="input" rows="1" placeholder="Ketik pesan"></textarea>
+          <button class="icon-btn send" id="sendBtn"></button>
+        </div>
+        <div id="recBar" class="bar hidden">
+          <button class="icon-btn" id="recCancel" title="Batal"></button>
+          <div class="rec-status"><span class="dot"></span> Merekam <span id="recTime">0:00</span></div>
+          <button class="icon-btn send" id="recSend" title="Kirim"></button>
+        </div>
+      </footer>
+    </section>
+  </main>
+</div>
+
+<!-- Modal, menu, panggilan, toast -->
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <header><h3 id="modalTitle"></h3><button class="icon-btn" id="modalClose"></button></header>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+<div id="ctxMenu" class="ctx hidden"></div>
+<div id="callOverlay" class="call hidden">
+  <video id="remoteVideo" autoplay playsinline></video>
+  <video id="localVideo" autoplay playsinline muted></video>
+  <div class="call-info">
+    <div id="callAvatar"></div>
+    <div id="callName" class="call-name"></div>
+    <div id="callStatus" class="call-status"></div>
+  </div>
+  <div class="call-actions" id="callActions"></div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
